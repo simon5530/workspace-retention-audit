@@ -2,33 +2,33 @@
   "schema_version": 1,
   "name": "workspace-retention-audit",
   "version": "1.0.0",
-  "release": "development-candidate-3",
-  "license": "MIT",
+  "release": "1.0.0",
+  "license": "MIT-0",
   "files": [
     {
       "path": "SKILL.md",
-      "bytes": 6572,
-      "sha256": "b2db83ea6bc76051c158c243b1f574f802b881125417793f7c188719d3802292"
+      "bytes": 6574,
+      "sha256": "08a782f6fd8653730366bc0dfdeebae2e8ba5b62cb8249e98182b490d47af4e0"
     },
     {
       "path": "README.md",
-      "bytes": 5893,
-      "sha256": "2c0aace54b2472e311575f261b192ea55b6fe455c9a4664d8fa8ccfe5e15fb60"
+      "bytes": 6270,
+      "sha256": "e9d8959dd21c46bf5d6a2676a5ec2a317170df86040c4ce3d0e96088f1867b37"
     },
     {
       "path": "LICENSE",
-      "bytes": 1095,
-      "sha256": "2d190e8a234fc63c734377e0f9ff329e1b959b40c50f617065d58f5f7154f728"
+      "bytes": 937,
+      "sha256": "5bca76248fc1b9ab8f4053db3d4125852c93db44fe71a5363eb4695751b691e6"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 933,
-      "sha256": "9d159650c029aa9720694026b4e039d8b4ccd9a67c972ef06a72eb16906f6adb"
+      "bytes": 1187,
+      "sha256": "25c00e4554ce6dc8b4fda75ec2bc692782070e880acfe794054edfbfb6e89754"
     },
     {
       "path": "RELEASE-CHECKLIST.md",
-      "bytes": 3484,
-      "sha256": "da4098b745f6b598dc9e7501126b8f0f77bc1195a7c5f74a297a70c2619fe6bb"
+      "bytes": 3157,
+      "sha256": "b6e1cfea8813c7c2b1666fb6439465ab9685492cbbc645120c8f4ad7baee1eb4"
     },
     {
       "path": "references/safety.md",

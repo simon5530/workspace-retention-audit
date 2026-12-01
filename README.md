@@ -4,7 +4,7 @@
 
 A read-only OpenClaw skill for long-lived workspaces: inventory storage, explain retention, and prepare evidence-based cleanup or migration review plans.
 
-Status: **1.0 development candidate; 0.1.0 is the published baseline.** This is a planning tool, not an automatic cleaner, backup system, security sandbox, or migration executor.
+Version: **1.0.0 — stable read-only interface.** This is a planning tool, not an automatic cleaner, backup system, security sandbox, or migration executor.
 
 ## Who it is for
 
@@ -54,7 +54,9 @@ Read examples/REPORT.md for a synthetic report, references/report-contract.md fo
 
 Public source contains only generic instructions, helper code and synthetic tests/examples. Real workspace inventories, private logs, absolute home paths, credentials and local incident artifacts do not belong in this package. Release readiness and test results are recorded separately; publication requires final approval of the actual files, destination and license.
 
-Source license: MIT. The current ClawHub platform accepts only MIT-0; a 1.0 registry upload is blocked pending the owner's explicit license decision. Publishing approval is not inferred from a scanner verdict.
+License: **MIT-0 (MIT No Attribution)**, approved by the project owner for 1.0. The original copyright notice remains in LICENSE. Downstream users may redistribute without retaining attribution; that does not erase this repository's history.
+
+Original project / publisher: [simon5530](https://github.com/simon5530). [Source history](https://github.com/simon5530/workspace-retention-audit/commits/main/) records authorship and changes; the original v0.1.0 tag and its MIT license are unchanged. Platform scanner results and publication availability are registry-owned records, not a promise of zero warnings.
 
 ## 1.x compatibility policy
 

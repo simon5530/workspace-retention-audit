@@ -1,7 +1,7 @@
 ---
 name: workspace-retention-audit
 description: Audit OpenClaw workspace disk usage and retention needs before cleanup or migration. Produce an evidence-based, read-only review plan; never delete files.
-license: MIT
+license: MIT-0
 ---
 
 # Workspace Retention Audit
