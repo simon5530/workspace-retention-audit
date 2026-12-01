@@ -4,7 +4,7 @@
 
 A read-only OpenClaw skill for long-lived workspaces: inventory storage, explain retention, and prepare evidence-based cleanup or migration review plans.
 
-Status: **v0.1.0 release candidate; not published.** This is a planning tool, not an automatic cleaner, backup system, security sandbox, or migration executor.
+Status: **1.0 development candidate; 0.1.0 is the published baseline.** This is a planning tool, not an automatic cleaner, backup system, security sandbox, or migration executor.
 
 ## Who it is for
 
@@ -32,7 +32,7 @@ python3 -B -m unittest discover -s tests -v
 
 The root argument is required. Entry limits must be 1–10,000 and depth limits 0–32; defaults equal those implementation ceilings. Larger values are rejected, not silently accepted. These limits are not hard CPU, memory or wall-clock isolation. JSON is printed to stdout. Keep real reports private; save only to an explicitly approved destination outside the scanned root. Do not pipe output into a deletion command.
 
-For agent use, open SKILL.md using your platform's skill mechanism and resolve supporting files relative to that file. Merely storing this release candidate does not enable it in a running agent or replace an installed internal skill. Native skill loading and permissions remain platform-owned.
+For agent use, open SKILL.md using your platform's skill mechanism and resolve supporting files relative to that file. Merely storing this source does not enable it in a running agent or replace an installed internal skill. Native skill loading and permissions remain platform-owned.
 
 ## What the bundled helper does not do
 
@@ -54,4 +54,15 @@ Read examples/REPORT.md for a synthetic report, references/report-contract.md fo
 
 Public source contains only generic instructions, helper code and synthetic tests/examples. Real workspace inventories, private logs, absolute home paths, credentials and local incident artifacts do not belong in this package. Release readiness and test results are recorded separately; publication requires final approval of the actual files, destination and license.
 
-Proposed license: MIT, subject to the owner's final release approval.
+Source license: MIT. The current ClawHub platform accepts only MIT-0; a 1.0 registry upload is blocked pending the owner's explicit license decision. Publishing approval is not inferred from a scanner verdict.
+
+## 1.x compatibility policy
+
+The stable interface is documented in [references/api-contract.md](references/api-contract.md); the machine shape is [report-schema.json](report-schema.json). Schema version 1.0 intentionally supersedes the pre-stable 0.1 report. Existing safety boundaries remain unchanged.
+
+- Patch: compatible bug fixes, tests and clarifications.
+- Minor: compatible optional capabilities or conservative recognition rules, with documented behavior changes. Exact heuristic labels/reasons for a particular filename are not a guarantee that it is disposable or a substitute for review.
+- Major: incompatible CLI, required JSON shape, exit-code, accounting or safety-contract changes. A mutation executor is outside the 1.x scope.
+- Reports remain unordered, live and partial when a gap occurs; consumers must test schema_version and complete, and must not execute path metadata.
+
+Support covers only documented, tested runtimes. The pinned CI matrix targets Python 3.9 and 3.12 on Ubuntu 24.04 and macOS 14; configuration alone is not a passing test receipt. Python 3.9 compatibility is retained but that interpreter is end-of-life; use a supported Python release in deployments. Bugs need a synthetic reproduction and runtime version, not a real private workspace inventory. No service SLA or security certification is offered.

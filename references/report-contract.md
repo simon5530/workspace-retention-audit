@@ -7,7 +7,7 @@ Return five parts. Keep the user-facing summary short; save detail only when req
 - Exact authorized root, exclusions, observation time and inventory limits.
 - Coverage: entries visited, incomplete regions and issue counts.
 - Explain that file bodies, consumer references and live leases were not read by the helper.
-- No automatically executed actions.
+- Output is observational data and a human-review plan, with no mutation execution.
 
 ## 2. Occupancy
 

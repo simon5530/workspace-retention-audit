@@ -11,7 +11,7 @@ import os
 import stat
 import sys
 
-SCHEMA_VERSION = "0.1"
+SCHEMA_VERSION = "1.0"
 MAX_ENTRIES = 10000
 MAX_DEPTH = 32
 _GENERATED = {".pytest_cache", "__pycache__", ".mypy_cache", ".ruff_cache",

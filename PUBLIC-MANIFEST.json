@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "name": "workspace-retention-audit",
-  "version": "0.1.0",
-  "release": "candidate-1",
-  "license_proposed": "MIT",
+  "version": "1.0.0",
+  "release": "development-candidate-1",
+  "license": "MIT",
   "files": [
     {
       "path": "SKILL.md",
-      "bytes": 5422,
-      "sha256": "c6b4a6dd74448b38ab5449d9d8db0c6261ff7a6e32a38ae6b6d88c12a1b45211"
+      "bytes": 6256,
+      "sha256": "8469ad0eb7d3765e4fd69a470b6452edd93a979151b458af77c3f2303d630974"
     },
     {
       "path": "README.md",
-      "bytes": 4176,
-      "sha256": "9724e0e5fba4f843872c91a86d46923d71893f8ee3c51f52af7f3709537191c7"
+      "bytes": 5668,
+      "sha256": "2ad14e5e35c2440f7f2654ac324c7e46b9ce9ded2913d477b20a07c71559e18c"
     },
     {
       "path": "LICENSE",
@@ -22,13 +22,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 597,
-      "sha256": "869d379fbd6062640eca12f7fd159b863cc2b5a7859bfead3e453eeb20499155"
+      "bytes": 933,
+      "sha256": "9d159650c029aa9720694026b4e039d8b4ccd9a67c972ef06a72eb16906f6adb"
     },
     {
       "path": "RELEASE-CHECKLIST.md",
-      "bytes": 2696,
-      "sha256": "e9c74658d82d24a5e3700669f32284892ce5befcab76b1f0945216a27759b834"
+      "bytes": 2462,
+      "sha256": "0ba6dbfeed5494e80ca1fe527d7da95042545576876b0836a673dff73d17428a"
     },
     {
       "path": "references/safety.md",
@@ -37,8 +37,8 @@
     },
     {
       "path": "references/report-contract.md",
-      "bytes": 2196,
-      "sha256": "2969c4371ab3b8f0c546aacd71cdc3779413ca6677eede569da610dd12b70f41"
+      "bytes": 2243,
+      "sha256": "a17c52bd5c4c71ba2821c26a9659d2b40cf9bebeffe7cdbfcba0edbf98711ad0"
     },
     {
       "path": "references/migration.md",
@@ -53,14 +53,34 @@
     {
       "path": "scripts/workspace_inventory.py",
       "bytes": 17602,
-      "sha256": "5bf1c768f7464039bd30b528fec48d60852e4f49078dc3e3a53c7f527785a5af"
+      "sha256": "92bcaf7f8f746d1243c134a2e6cb1d744ac1dfbbe35d024631989c15326d8795"
     },
     {
       "path": "tests/test_inventory.py",
-      "bytes": 22960,
-      "sha256": "864032171c651d2b047b13ec296d9b7c331f3802636462cdaa719bcf18559ac7"
+      "bytes": 22991,
+      "sha256": "e695a1673f97092c30a6aecce8aa912b94df6d2c2aa3ce2f7a9ee86e290f2f01"
+    },
+    {
+      "path": "references/api-contract.md",
+      "bytes": 10274,
+      "sha256": "5419cbb2ae10c2ba78dfc3a50052ea00111fae9ace91cb35bffd83f94202f289"
+    },
+    {
+      "path": "report-schema.json",
+      "bytes": 14145,
+      "sha256": "5813b7099f40252ccec2fe63c1033c2395c227d87c27b1356e2de0686539f423"
+    },
+    {
+      "path": "tests/test_v1_contract.py",
+      "bytes": 27837,
+      "sha256": "5748d248ccc6e25df513dc599a11be6175b1b450f37fdc91f55f74b7d4059dca"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "bytes": 816,
+      "sha256": "03ff8139d678a2c0216b2fc3c6f3c758ff2b09ebe3bf5d85c387183b87fc34df"
     }
   ],
-  "manifest_scope": "All package files except this manifest; no private history or runtime reports.",
+  "manifest_scope": "All allowlisted candidate files except this manifest; no private history or runtime reports.",
   "execution_scope": "read-only inventory and planning; no cleanup executor"
 }

@@ -2,7 +2,6 @@
 import ast
 import contextlib
 import errno
-import importlib.util
 import io
 import json
 import os
@@ -14,9 +13,7 @@ import unittest
 from unittest import mock
 
 SCRIPT = Path(__file__).parent.parent / "scripts" / "workspace_inventory.py"
-SPEC = importlib.util.spec_from_file_location("workspace_inventory", SCRIPT)
-inventory = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(inventory)
+from scripts import workspace_inventory as inventory
 
 
 @unittest.skipUnless(inventory._primitives_available(), "requires Linux/macOS descriptor primitives")
@@ -48,7 +45,7 @@ class InventoryTests(unittest.TestCase):
     def test_empty_schema_and_non_safety_evidence(self):
         report = inventory.audit(self.root)
         self.assertTrue(report["complete"])
-        self.assertEqual(report["schema_version"], "0.1")
+        self.assertEqual(report["schema_version"], "1.0")
         self.assertEqual(report["mode"], "read_only")
         self.assertEqual(report["inventory_consistency"], "live_non_atomic")
         self.assertFalse(report["safety_approval"])
@@ -271,8 +268,9 @@ class InventoryTests(unittest.TestCase):
         def fake_stat(path, *args, **kwargs):
             result = real_stat(path, *args, **kwargs)
             if path == "mounted":
-                fields = {name: getattr(result, name) for name in
-                          ("st_mode", "st_size", "st_mtime_ns", "st_dev", "st_ino", "st_nlink")}
+                fields = {"st_mode": result.st_mode, "st_size": result.st_size,
+                          "st_mtime_ns": result.st_mtime_ns, "st_dev": result.st_dev,
+                          "st_ino": result.st_ino, "st_nlink": result.st_nlink}
                 fields["st_dev"] += 1
                 return types.SimpleNamespace(**fields)
             return result
@@ -313,8 +311,9 @@ class InventoryTests(unittest.TestCase):
 
         def fake_stat(path, *args, **kwargs):
             result = real_stat(path, *args, **kwargs)
-            fields = {name: getattr(result, name) for name in
-                      ("st_mode", "st_size", "st_mtime_ns", "st_dev", "st_ino", "st_nlink")}
+            fields = {"st_mode": result.st_mode, "st_size": result.st_size,
+                      "st_mtime_ns": result.st_mtime_ns, "st_dev": result.st_dev,
+                      "st_ino": result.st_ino, "st_nlink": result.st_nlink}
             fields["st_ino"] += 1
             return types.SimpleNamespace(**fields)
 

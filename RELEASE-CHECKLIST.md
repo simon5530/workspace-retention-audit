@@ -1,30 +1,31 @@
-# Release candidate acceptance
+# 1.0 release acceptance
 
-## Proposed final publication payload
+This is a development candidate, not a publication receipt. Published 0.1.0 and its tag remain immutable.
 
-- Destination/audience: ClawHub, public; publisher account to be verified before any upload.
-- Slug: workspace-retention-audit (proposed; not reserved).
-- Display name: Workspace Retention Audit.
-- Version: 0.1.0.
-- Summary: Read-only OpenClaw workspace inventory and evidence-based retention planning before cleanup or migration.
-- License: MIT (draft; owner approval required).
-- Files: SKILL.md, README.md, LICENSE, CHANGELOG.md, RELEASE-CHECKLIST.md, references/, scripts/workspace_inventory.py, tests/test_inventory.py, examples/REPORT.md and PUBLIC-MANIFEST.json. Final hashes are recorded in the manifest; private test logs and agent receipts are excluded.
-- Excluded: real inventories, private reports, local paths/config, credentials, raw chats, test runtime outputs, package caches and Git history from the private workspace.
+## Scope
 
-## Acceptance status
+Stable read-only metadata inventory and evidence-based retention review planning. No body reads, network, mutation executor, automatic scheduling, runtime configuration changes or migration execution. Host tool policy stays authoritative.
 
-- Scope narrowed and portable documentation drafted: done.
-- Helper and synthetic regression tests: 33/33 passed, 0 skipped, rerun by the coordinating agent on macOS with Python 3.9.6.
-- Skill frontmatter: installed authoring validator passed. Source relative-resource check passed; packaging repeats this check.
-- Main test execution and synthetic CLI smoke: passed; complete exit 0, partial depth bound exit 1, unsupported execute flag exit 2, target content/mtime/identity unchanged.
-- Independent static review: initial hold for entry/depth ceiling, recognized-format coverage and example parity issues; fixes and four regression tests added. A fresh isolated verifier accepted the corrected snapshot for v0.1 read-only planning, with no remaining code blocker identified. This is not comprehensive security certification.
-- Source privacy/link checks: no findings in the 11 source files under bounded pattern scanning plus manual review. This is not a universal secret detector.
-- Packaging gate: exact-file allowlist, PUBLIC-MANIFEST.json hashes, ZIP path/type/CRC checks and rerun of packaged synthetic tests are required before delivery. Their execution result and archive digest belong in the delivery receipt, not an inference from this checklist.
-- Linux execution: not_run.
-- Windows: unsupported.
-- Move/restore executor and live migration: not implemented / not_run.
-- Public publication: not performed; final payload approval required.
+## Evidence as of 2026-12-01
 
-## Local evidence boundary
+- Existing 33 regressions plus 21 new contract cases: **54/54 PASS**, 0 skipped, coordinating agent execution on macOS/Python 3.9.6; fabricated private-temp fixtures only.
+- Installed skill authoring validator: PASS after keeping runtime compatibility in body text for the installed validator.
+- JSON Schema draft-2020-12: installed jsonschema 4.21.1 meta-schema check PASS; six synthetic empty/regular/partial/special/link/rejected-root reports validated. This optional development oracle is not a runtime dependency.
+- CI: pinned minimal contents:read workflow prepared for Ubuntu24.04/macOS14 x Python3.9/3.12. **not_run** until actual GitHub job receipts exist.
+- Independent review of final 1.0 snapshot: pending. Prior 0.1 static acceptance is not acceptance of this changed candidate.
+- Supplemental Skillspector 0.1 findings: 12 reviewed; static-import/stat-mock simplification and clearer scope/prohibitions prepared. Credential/config protection remains intact. No local-folder scanner is supported by the registry; no new scanner-clean claim.
+- Final package exact-file allowlist, hashes, links, privacy scan, extracted-package tests: pending.
+- Windows: unsupported. Live consumer/holder/reconstruction checks, OS sandbox certification, restore/move/migration: not implemented or not_run.
 
-This folder is an independent candidate, not an installed replacement for the private operating skill. Test fixtures are fabricated. A passed test demonstrates its encoded contract only; it does not prove lack of dependencies in a real workspace or safety of a future cleanup executor.
+## Publication gates
+
+- Source currently MIT; registry platform requires MIT-0. Explicit owner license decision is pending. No silent relicensing.
+- Candidate payload/version/destination, final independent review and platform receipts must be accepted before tagging/upload.
+- Do not claim a candidate is a published 1.0; do not call a pending platform scan complete.
+- Real inventories, private logs, home paths, credentials, raw chats, runtime fixtures/caches and private workspace Git history are excluded.
+
+## Public destination
+
+Existing GitHub repository: https://github.com/simon5530/workspace-retention-audit
+Existing registry owner/slug: simon5530/workspace-retention-audit
+Planned version: 1.0.0. Final license/package not yet approved.
