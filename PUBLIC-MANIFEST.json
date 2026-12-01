@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "name": "workspace-retention-audit",
+  "version": "0.1.0",
+  "release": "candidate-1",
+  "license_proposed": "MIT",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "bytes": 5422,
+      "sha256": "c6b4a6dd74448b38ab5449d9d8db0c6261ff7a6e32a38ae6b6d88c12a1b45211"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4176,
+      "sha256": "9724e0e5fba4f843872c91a86d46923d71893f8ee3c51f52af7f3709537191c7"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1095,
+      "sha256": "2d190e8a234fc63c734377e0f9ff329e1b959b40c50f617065d58f5f7154f728"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 597,
+      "sha256": "869d379fbd6062640eca12f7fd159b863cc2b5a7859bfead3e453eeb20499155"
+    },
+    {
+      "path": "RELEASE-CHECKLIST.md",
+      "bytes": 2696,
+      "sha256": "e9c74658d82d24a5e3700669f32284892ce5befcab76b1f0945216a27759b834"
+    },
+    {
+      "path": "references/safety.md",
+      "bytes": 4266,
+      "sha256": "03c5a4797c538170e24ac4ef94e02fc5fa3f1b1b35abc01957de0f4a5fea5ffc"
+    },
+    {
+      "path": "references/report-contract.md",
+      "bytes": 2196,
+      "sha256": "2969c4371ab3b8f0c546aacd71cdc3779413ca6677eede569da610dd12b70f41"
+    },
+    {
+      "path": "references/migration.md",
+      "bytes": 2305,
+      "sha256": "fc868a09079abe1db8944117f29851f2051322d5e5cde1b0883086ab6d8a3351"
+    },
+    {
+      "path": "examples/REPORT.md",
+      "bytes": 2247,
+      "sha256": "e65c4bbf8aa4aa61d58f9df24859860f62f66e15cc20f0f0ae24b7c76cda544b"
+    },
+    {
+      "path": "scripts/workspace_inventory.py",
+      "bytes": 17602,
+      "sha256": "5bf1c768f7464039bd30b528fec48d60852e4f49078dc3e3a53c7f527785a5af"
+    },
+    {
+      "path": "tests/test_inventory.py",
+      "bytes": 22960,
+      "sha256": "864032171c651d2b047b13ec296d9b7c331f3802636462cdaa719bcf18559ac7"
+    }
+  ],
+  "manifest_scope": "All package files except this manifest; no private history or runtime reports.",
+  "execution_scope": "read-only inventory and planning; no cleanup executor"
+}
