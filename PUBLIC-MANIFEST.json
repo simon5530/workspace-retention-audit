@@ -2,7 +2,7 @@
   "schema_version": 1,
   "name": "workspace-retention-audit",
   "version": "1.0.0",
-  "release": "development-candidate-2",
+  "release": "development-candidate-3",
   "license": "MIT",
   "files": [
     {
@@ -27,8 +27,8 @@
     },
     {
       "path": "RELEASE-CHECKLIST.md",
-      "bytes": 2969,
-      "sha256": "b344303bcd5f94c968f3ae83d28cdb67b6d4a402cfd7f02c55a6731ce3f8a43e"
+      "bytes": 3484,
+      "sha256": "da4098b745f6b598dc9e7501126b8f0f77bc1195a7c5f74a297a70c2619fe6bb"
     },
     {
       "path": "references/safety.md",
@@ -57,13 +57,13 @@
     },
     {
       "path": "tests/test_inventory.py",
-      "bytes": 22991,
-      "sha256": "e695a1673f97092c30a6aecce8aa912b94df6d2c2aa3ce2f7a9ee86e290f2f01"
+      "bytes": 27034,
+      "sha256": "6b7691002c311cf5c8726cff2c81d9b1bb972929cb4a26670b8695534b7406f6"
     },
     {
       "path": "references/api-contract.md",
       "bytes": 10526,
-      "sha256": "f9cbdcb855de84b76b05e76d1f7c71c1371ec1a6db13799b56ebe4004cc5454e"
+      "sha256": "33e73483629067822093c5cc96c1526c4341b65573d4d28181929c6cea8cb323"
     },
     {
       "path": "report-schema.json",

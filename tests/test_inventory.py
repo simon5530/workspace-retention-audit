@@ -439,6 +439,79 @@ class InventoryTests(unittest.TestCase):
                 inventory.audit(self.root, max_depth=value)
 
 
+    @staticmethod
+    def stat_fixture(info, **changes):
+        fields = {"st_mode": info.st_mode, "st_size": info.st_size,
+                  "st_mtime_ns": info.st_mtime_ns, "st_dev": info.st_dev,
+                  "st_ino": info.st_ino, "st_nlink": info.st_nlink,
+                  "st_blocks": info.st_blocks}
+        fields.update(changes)
+        return types.SimpleNamespace(**fields)
+
+    def test_allocation_unavailable_is_generated_by_helper(self):
+        self.put("blob")
+        real_stat = os.stat
+        def missing_blocks(path, *args, **kwargs):
+            info = self.stat_fixture(real_stat(path, *args, **kwargs))
+            del info.st_blocks
+            return info
+        with mock.patch.object(inventory, "_primitives_available", return_value=True),                 mock.patch.object(inventory.os, "stat", side_effect=missing_blocks):
+            report = inventory.audit(self.root)
+        self.assert_partial(report, "allocation_unavailable")
+        self.assertIsNone(report["summary"]["unique_allocated_bytes"])
+        self.assertIsNone(self.entries(report)["blob"]["allocated_bytes"])
+        self.assertEqual(report["summary"]["logical_bytes_by_path"], len(b"synthetic fixture"))
+
+    def test_repeated_inode_change_is_generated_by_helper(self):
+        first = self.put("first", b"fixture")
+        os.link(first, self.root / "second")
+        real_stat = os.stat
+        calls = []
+        def changed_second_observation(path, *args, **kwargs):
+            info = real_stat(path, *args, **kwargs)
+            calls.append(path)
+            return self.stat_fixture(info, st_size=info.st_size + (1 if len(calls) == 2 else 0))
+        with mock.patch.object(inventory, "_primitives_available", return_value=True),                 mock.patch.object(inventory.os, "stat", side_effect=changed_second_observation):
+            report = inventory.audit(self.root)
+        self.assert_partial(report, "inode_changed")
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(report["summary"]["logical_bytes_by_path"], 2 * len(b"fixture") + 1)
+        self.assertEqual(report["summary"]["unique_allocated_bytes"], first.stat().st_blocks * 512)
+
+    def test_opened_directory_stat_error_is_generated_by_helper(self):
+        sub = self.root / "sub"
+        sub.mkdir()
+        identity = (sub.stat().st_dev, sub.stat().st_ino)
+        real_fstat = os.fstat
+        def failed_child_stat(fd):
+            info = real_fstat(fd)
+            if (info.st_dev, info.st_ino) == identity:
+                raise OSError(errno.EIO, "synthetic child stat failure")
+            return info
+        with mock.patch.object(inventory.os, "fstat", side_effect=failed_child_stat):
+            report = inventory.audit(self.root)
+        self.assert_partial(report, "directory_stat_error")
+        self.assertEqual(set(self.entries(report)), {"sub"})
+
+    def test_repeated_directory_is_generated_by_helper(self):
+        first, second = self.root / "first_dir", self.root / "second_dir"
+        first.mkdir()
+        second.mkdir()
+        first_info, second_info = first.stat(), second.stat()
+        real_stat, real_fstat = os.stat, os.fstat
+        def aliased_stat(path, *args, **kwargs):
+            info = real_stat(path, *args, **kwargs)
+            return first_info if path == "second_dir" else info
+        def aliased_fstat(fd):
+            info = real_fstat(fd)
+            return first_info if (info.st_dev, info.st_ino) == (second_info.st_dev, second_info.st_ino) else info
+        with mock.patch.object(inventory, "_primitives_available", return_value=True),                 mock.patch.object(inventory.os, "stat", side_effect=aliased_stat),                 mock.patch.object(inventory.os, "fstat", side_effect=aliased_fstat):
+            report = inventory.audit(self.root)
+        self.assert_partial(report, "directory_repeated")
+        self.assertEqual(set(self.entries(report)), {"first_dir", "second_dir"})
+        self.assertEqual(sum(i["code"] == "directory_repeated" for i in report["issues"]), 1)
+
+
 class PortableContractTests(unittest.TestCase):
     def test_missing_primitives_fail_closed_without_open(self):
         with mock.patch.object(inventory, "_primitives_available", return_value=False), \
