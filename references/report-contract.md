@@ -11,7 +11,7 @@ Return five parts. Keep the user-facing summary short; save detail only when req
 
 ## 2. Occupancy
 
-Distinguish logical bytes by pathname, unique-inode allocated bytes when available, and unknown physical reclaimability. Mark partial totals as lower-bound observed totals, not full root size. Do not call two same-sized files duplicates.
+Distinguish logical bytes by pathname, unique-inode allocated bytes when available, and unknown physical reclaimability. Mark partial totals as partial observed totals, not a snapshot or guaranteed bound on current root size. Do not call two same-sized files duplicates.
 
 ## 3. Retention/review rows
 

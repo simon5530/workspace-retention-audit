@@ -121,6 +121,10 @@ def check_report(report):
             assert entry["proposedAction"] == "review_only"
         if entry["type"] == "symlink" and path not in boundary:
             assert entry.get("inspection") == "link_metadata_only_target_not_read"
+        if entry["type"] in {"fifo", "socket", "character_device", "block_device", "unknown"}:
+            assert path in boundary or any(
+                i["code"] == "special_file_skipped" and i["path"] == path
+                for i in report["issues"]), "special file requires a named gap"
         if entry["type"] == "unavailable":
             assert any(i["code"] == "stat_error" and i["path"] == path for i in report["issues"])
         if entry["type"] == "regular" and path not in boundary:
@@ -296,6 +300,16 @@ class OfflineSchemaTests(unittest.TestCase):
             with self.subTest(number=number), self.assertRaises(AssertionError):
                 check_report(report)
 
+    def test_special_entries_require_gap_even_when_counts_match(self):
+        for kind in ["fifo", "socket", "character_device", "block_device", "unknown"]:
+            entry = example_entry(kind=kind)
+            with self.subTest(kind=kind), self.assertRaises(AssertionError):
+                check_report(example_report([entry]))
+            check_report(example_report([entry], [dict(
+                code="special_file_skipped", path=entry["path"], message="Synthetic gap")]))
+            check_report(example_report([entry], [dict(
+                code="filesystem_boundary", path=entry["path"], message="Synthetic boundary")]))
+
     def test_schema_is_local_closed_and_declared_subset(self):
         self.assertEqual(SCHEMA["$schema"], "https://json-schema.org/draft/2020-12/schema")
         def walk(node):
@@ -412,6 +426,7 @@ class RuntimeContractTests(unittest.TestCase):
 
     def test_invalid_arguments_help_and_no_execute(self):
         for args in [[], ["--root", str(self.root), "--execute"],
+                     ["--root", str(self.root), "--exclude", "private"],
                      ["--root", str(self.root), "--max-entries", "10001"],
                      ["--root", str(self.root), "--max-depth", "33"],
                      ["--root", str(self.root), "--max-entries", "0"],

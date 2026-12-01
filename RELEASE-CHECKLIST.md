@@ -8,11 +8,11 @@ Stable read-only metadata inventory and evidence-based retention review planning
 
 ## Evidence as of 2026-12-01
 
-- Existing 33 regressions plus 21 new contract cases: **54/54 PASS**, 0 skipped, coordinating agent execution on macOS/Python 3.9.6; fabricated private-temp fixtures only.
+- Existing 33 regressions plus 22 new contract cases: **55/55 PASS**, 0 skipped, coordinating agent execution on macOS/Python 3.9.6; fabricated private-temp fixtures only.
 - Installed skill authoring validator: PASS after keeping runtime compatibility in body text for the installed validator.
 - JSON Schema draft-2020-12: installed jsonschema 4.21.1 meta-schema check PASS; six synthetic empty/regular/partial/special/link/rejected-root reports validated. This optional development oracle is not a runtime dependency.
-- CI: pinned minimal contents:read workflow prepared for Ubuntu24.04/macOS14 x Python3.9/3.12. **not_run** until actual GitHub job receipts exist.
-- Independent review of final 1.0 snapshot: pending. Prior 0.1 static acceptance is not acceptance of this changed candidate.
+- CI: https://github.com/simon5530/workspace-retention-audit/actions/runs/46585731301 succeeded on Ubuntu24.04/macOS15-Intel x Python3.9/3.12 before the additional special-file oracle regression. The initial macOS14 configuration was rejected before execution; the supported runner and Node24 action pins fixed that configuration issue. Final changed-test CI receipt is still required.
+- Independent 1.0 static review found two blockers: excluded subtrees could still be enumerated, and live partial totals were called lower bounds. Documentation now prohibits containing-root scans when any subtree is excluded, and states totals are observations without a guaranteed current-size bound. A special-file gap-oracle regression was also added. Final fix acceptance remains pending.
 - Supplemental Skillspector 0.1 findings: 12 reviewed; static-import/stat-mock simplification and clearer scope/prohibitions prepared. Credential/config protection remains intact. No local-folder scanner is supported by the registry; no new scanner-clean claim.
 - Final package exact-file allowlist, hashes, links, privacy scan, extracted-package tests: pending.
 - Windows: unsupported. Live consumer/holder/reconstruction checks, OS sandbox certification, restore/move/migration: not implemented or not_run.

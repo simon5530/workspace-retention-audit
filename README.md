@@ -30,7 +30,7 @@ python3 -B scripts/workspace_inventory.py --root /path/to/authorized-workspace -
 python3 -B -m unittest discover -s tests -v
 ```
 
-The root argument is required. Entry limits must be 1–10,000 and depth limits 0–32; defaults equal those implementation ceilings. Larger values are rejected, not silently accepted. These limits are not hard CPU, memory or wall-clock isolation. JSON is printed to stdout. Keep real reports private; save only to an explicitly approved destination outside the scanned root. Do not pipe output into a deletion command.
+The root argument is required. The helper has no exclusion flag: a containing root with excluded or unauthorized subtrees must not be scanned. Use separately authorized narrower roots, or stop with a scope blocker. Retention labels do not prevent metadata enumeration. Entry limits must be 1–10,000 and depth limits 0–32; defaults equal those implementation ceilings. Larger values are rejected, not silently accepted. These limits are not hard CPU, memory or wall-clock isolation. JSON is printed to stdout. Keep real reports private; save only to an explicitly approved destination outside the scanned root. Do not pipe output into a deletion command.
 
 For agent use, open SKILL.md using your platform's skill mechanism and resolve supporting files relative to that file. Merely storing this source does not enable it in a running agent or replace an installed internal skill. Native skill loading and permissions remain platform-owned.
 
@@ -46,7 +46,7 @@ For agent use, open SKILL.md using your platform's skill mechanism and resolve s
 
 The classification helper is deliberately conservative and heuristic; it does not discover runtime consumers. Its labels are observations or review hints, not authoritative ownership decisions. Hardlinks, sparse files, APFS clones/compression/snapshots, permission gaps, live mutations and path metadata require care. Directory access may update access-time accounting.
 
-macOS host execution is tested during release preparation. Linux uses compatible POSIX APIs but remains untested until a Linux receipt is added. Windows is unsupported; missing traversal safety primitives should fail closed rather than silently follow paths. See references/safety.md.
+macOS host execution is tested during release preparation. Linux Python 3.9 and 3.12 synthetic execution passed in GitHub CI. Windows is unsupported; missing traversal safety primitives should fail closed rather than silently follow paths. See references/safety.md.
 
 Read examples/REPORT.md for a synthetic report, references/report-contract.md for required evidence, and references/migration.md for what Markdown-only migration omits.
 
@@ -65,4 +65,4 @@ The stable interface is documented in [references/api-contract.md](references/ap
 - Major: incompatible CLI, required JSON shape, exit-code, accounting or safety-contract changes. A mutation executor is outside the 1.x scope.
 - Reports remain unordered, live and partial when a gap occurs; consumers must test schema_version and complete, and must not execute path metadata.
 
-Support covers only documented, tested runtimes. The pinned CI matrix targets Python 3.9 and 3.12 on Ubuntu 24.04 and macOS 14; configuration alone is not a passing test receipt. Python 3.9 compatibility is retained but that interpreter is end-of-life; use a supported Python release in deployments. Bugs need a synthetic reproduction and runtime version, not a real private workspace inventory. No service SLA or security certification is offered.
+Support covers only documented, tested runtimes. The pinned CI matrix targets Python 3.9 and 3.12 on Ubuntu 24.04 and macOS 15 Intel; configuration alone is not a passing test receipt. Python 3.9 compatibility is retained but that interpreter is end-of-life; use a supported Python release in deployments. Bugs need a synthetic reproduction and runtime version, not a real private workspace inventory. No service SLA or security certification is offered.
