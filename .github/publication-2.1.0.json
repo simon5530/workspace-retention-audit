@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "status": "PUBLISHED_VERIFIED",
+  "owner": "simon5530",
+  "slug": "workspace-retention-audit",
+  "version": "2.1.0",
+  "license": "MIT-0",
+  "sourceRepository": "https://github.com/simon5530/workspace-retention-audit",
+  "sourceCommit": "c0aebd7a5a8e76bcf00def0c230ed0b49144d723",
+  "sourceRef": "v2.1.0",
+  "sourcePath": ".",
+  "verifiedMaintainedFiles": 23,
+  "registrySizesAndSha256MatchApprovedPackage": true,
+  "githubArchiveBytesMatchApprovedPackage": true,
+  "latest": "2.1.0",
+  "displayName": "Workspace Retention Audit and Cleanup",
+  "githubActions": [
+    {
+      "runId": 50563195216,
+      "url": "https://github.com/simon5530/workspace-retention-audit/actions/runs/50563195216",
+      "conclusion": "success"
+    },
+    {
+      "runId": 50563195160,
+      "url": "https://github.com/simon5530/workspace-retention-audit/actions/runs/50563195160",
+      "conclusion": "success"
+    }
+  ],
+  "scan": {
+    "aggregateDecision": "pass",
+    "aggregateSecurityStatus": "clean",
+    "aggregateVerdict": "benign",
+    "confidence": "medium",
+    "skillspector": {
+      "status": "suspicious",
+      "severity": "HIGH",
+      "recommendation": "DO_NOT_INSTALL",
+      "score": 62,
+      "issueCount": 9
+    }
+  },
+  "scanQualifications": "Name-protection lists, synthetic fixtures, license language and negated prohibitions explain observed pattern matches. Undeclared tool scope/runtime enforcement and a missing-reference note remain scanner qualifications despite verified local links and exact remote files. No permissions were added to silence warnings; no independent security certification.",
+  "registryProvenance": {
+    "source": "unavailable",
+    "reason": "No server-resolved GitHub import provenance is stored for this version."
+  },
+  "registrySignature": {
+    "status": "unsigned"
+  },
+  "limitations": "Byte identity and scanner decisions are not model accuracy, legal compliance or independent security certification. No runtime installation performed.",
+  "verifiedAt": "2026-12-20T01:17:50.165551+00:00"
+}
